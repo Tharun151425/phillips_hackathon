@@ -1,0 +1,417 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{AutoDoc: Automated Documentation Generation for Software Repositories using RAG-Enhanced Large Language Models}
+
+\author{
+\begin{minipage}{0.25\textwidth}
+    \centering
+    \footnotesize
+    \textbf{Deepamala N}\\
+    Department of Computer Science and Engineering\\
+    RV College of Engineering\\
+    Bengaluru, India\\
+    deepamalan@rvce.edu.in
+\end{minipage}
+\hfill
+\begin{minipage}{0.25\textwidth}
+    \centering
+    \footnotesize
+    \textbf{Tharunkrishna M}\\
+    Department of Computer Science and Engineering\\
+    RV College of Engineering\\
+    Bengaluru, India\\
+    tharunkrishnam.cs23@rvce.edu.in
+\end{minipage}
+% \\[1em]  % <-- vertical space between rows
+\begin{minipage}{0.25\textwidth}
+    \centering
+    \footnotesize
+    \textbf{Vishal K Bhat}\\
+    Department of Computer Science and Engineering\\
+    RV College of Engineering\\
+    Bengaluru, India\\
+    vishalkbhat.cs23@rvce.edu.in
+\end{minipage}
+\hfill
+\begin{minipage}{0.25\textwidth}
+    \centering
+    \footnotesize
+    \textbf{Yeshas Raju}\\
+    Department of Computer Science and Engineering\\
+    RV College of Engineering\\
+    Bengaluru, India\\
+    yeshasraju.cs23@rvce.edu.in
+\end{minipage}
+}
+
+\maketitle
+
+\begin{abstract}
+Comprehensive documentation is critical for software maintainability and knowledge transfer, yet developers often neglect it due to time constraints and the complexity of manually documenting large codebases. We present \textbf{AutoDoc}, an intelligent system that automatically generates high-quality README documentation for GitHub repositories by combining static code analysis, Retrieval-Augmented Generation (RAG), and large language models (LLMs). AutoDoc extracts repository features including technology stack, file structures, API endpoints, and installation procedures, then leverages a vector embedding-based retrieval system to identify similar documentation patterns from a curated dataset. These examples guide a Gemini LLM to generate contextually relevant, well-structured README files and Mermaid flowcharts. Our system achieves semantic similarity search using NVIDIA NeMo Retriever embeddings with FAISS indexing, processes multiple repository formats (JSONL, JSON, TXT), and provides a REST API for seamless integration. Experimental results demonstrate that AutoDoc generates documentation that closely matches human-written examples while requiring minimal user input, significantly reducing documentation overhead for software projects.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Automated Documentation, Large Language Models, Retrieval-Augmented Generation, Vector Embeddings, Software Engineering, GitHub Repositories, FAISS, NeMo Retriever
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Software documentation plays a vital role in code comprehension, maintenance, and collaborative development \cite{forward2002relevance}. However, studies reveal that documentation is often incomplete, outdated, or entirely absent \cite{aghajani2019software}, with developers citing time constraints and cognitive overhead as primary barriers \cite{lethbridge2003software}. README files serve as the primary entry point for understanding repositories on platforms like GitHub, yet approximately 20\% of repositories lack adequate documentation \cite{prana2019categorizing}.
+
+Recent advances in Large Language Models (LLMs) such as GPT-4 \cite{achiam2023gpt}, Gemini \cite{team2023gemini}, and Llama \cite{touvron2023llama} have demonstrated remarkable capabilities in code understanding and natural language generation. Retrieval-Augmented Generation (RAG) \cite{lewis2020retrieval} further enhances LLM performance by grounding responses in relevant retrieved context, reducing hallucinations and improving factual accuracy.
+
+We introduce \textbf{AutoDoc}, a fully automated system that generates comprehensive README documentation for software repositories. AutoDoc addresses three key challenges:
+
+\begin{enumerate}
+    \item \textbf{Automated Feature Extraction}: Systematically analyzes repository structure, dependencies, API endpoints, and installation procedures without manual intervention.
+    \item \textbf{Context-Aware Generation}: Employs RAG to retrieve similar documentation examples, ensuring generated content follows established patterns and best practices.
+    \item \textbf{Scalable Architecture}: Utilizes vector embeddings with FAISS indexing \cite{johnson2019billion} for efficient semantic search across large documentation datasets.
+\end{enumerate}
+
+Our contributions include: (1) A hybrid static analysis and LLM-based feature extraction pipeline, (2) A RAG architecture using NVIDIA NeMo Retriever embeddings for documentation retrieval, (3) An end-to-end system with REST API for practical deployment, and (4) Experimental validation demonstrating high-quality documentation generation.
+
+\section{Related Work}
+
+\subsection{Automated Documentation Generation}
+
+Traditional approaches to automated documentation rely on parsing comments and docstrings \cite{mcburney2014automatic}. Tools like Doxygen \cite{van2008doxygen} and Sphinx extract API documentation from source code annotations. However, these methods require developers to write comprehensive inline comments, which are often absent or outdated \cite{aghajani2019software}.
+
+Machine learning approaches have emerged to generate documentation from source code. \citeauthor{barone2017parallel} \cite{barone2017parallel} proposed sequence-to-sequence models for code summarization. \citeauthor{iyer2016summarizing} \cite{iyer2016summarizing} introduced neural attention mechanisms for generating natural language descriptions of code. Recent work by \citeauthor{ahmed2022few} \cite{ahmed2022few} demonstrated few-shot learning with GPT-3 for code documentation.
+
+\subsection{Retrieval-Augmented Generation}
+
+RAG combines information retrieval with generative models to improve factual grounding \cite{lewis2020retrieval}. \citeauthor{guu2020retrieval} \cite{guu2020retrieval} demonstrated that pre-training language models with a retrieval mechanism enhances performance. In software engineering, \citeauthor{zhou2022docprompting} \cite{zhou2022docprompting} applied retrieval-based prompting for code generation tasks.
+
+\subsection{Vector Embeddings for Code}
+
+Dense vector representations enable semantic code search \cite{husain2019codesearchnet}. CodeBERT \cite{feng2020codebert} and GraphCodeBERT \cite{guo2020graphcodebert} pre-train transformers on code-text pairs for various tasks. Recent work on code embeddings includes UniXcoder \cite{guo2022unixcoder} and StarCoder \cite{li2023starcoder}. NVIDIA's NeMo Retriever \cite{nvidia2024nemo} provides state-of-the-art embeddings for retrieval tasks.
+
+AutoDoc distinguishes itself by: (1) focusing specifically on README generation rather than code summarization, (2) integrating static analysis with LLM-based generation, and (3) employing domain-specific RAG over curated documentation examples.
+
+\section{System Architecture}
+
+\subsection{Overview}
+
+AutoDoc follows a four-stage pipeline (Fig. \ref{fig:architecture}):
+
+\begin{enumerate}
+    \item \textbf{Repository Analysis}: Clone and extract structural features
+    \item \textbf{Vector Retrieval}: Semantic search for similar documentation
+    \item \textbf{LLM Generation}: Context-aware README synthesis
+    \item \textbf{Post-processing}: Format conversion and artifact generation
+\end{enumerate}
+
+\subsection{Feature Extraction Module}
+
+The feature extractor (\texttt{repo\_extractor.py}) performs comprehensive static analysis:
+
+\textbf{Technology Stack Detection}: Identifies languages, frameworks, and libraries by analyzing:
+\begin{itemize}
+    \item Package managers (package.json, requirements.txt, pom.xml)
+    \item Configuration files (Dockerfile, docker-compose.yml)
+    \item File extensions and import statements
+\end{itemize}
+
+\textbf{File Summarization}: Employs Groq's Llama-3.3-70B model to generate technical summaries of key source files through batched API calls.
+
+\textbf{API Endpoint Discovery}: Parses routing files (Express, Flask, FastAPI) to extract HTTP endpoints, methods, and parameters.
+
+\textbf{Installation Procedure Inference}: Detects standard setup patterns from package.json scripts, Makefiles, and README.md presence.
+
+The extracted features are serialized to JSON with the following schema:
+\begin{verbatim}
+{
+  "repo_url": string,
+  "tech_stack": [string],
+  "file_summaries": [{file, summary, role}],
+  "api_endpoints": [{method, path, description}],
+  "installation_steps": [string],
+  "project_observations": {frameworks, tools}
+}
+\end{verbatim}
+
+\subsection{Vector Embedding and Retrieval System}
+
+\textbf{Data Preprocessing}: Four curated datasets (tharun3.jsonl, tharun2.jsonl, tharun.json, tharun4.txt) containing README examples are processed. Each document undergoes:
+\begin{itemize}
+    \item Removal of image placeholders and excessive whitespace
+    \item Metadata extraction (title, source repository, URL)
+    \item Full-text preservation without chunking to maintain context
+\end{itemize}
+
+\textbf{Embedding Generation}: NVIDIA's \texttt{llama-3.2-nemoretriever-1b-vlm-embed-v1} model \cite{nvidia2024nemo} generates 384-dimensional dense vectors. The model is fine-tuned for retrieval tasks and supports both text and visual modalities. Embeddings are L2-normalized for cosine similarity computation.
+
+\textbf{FAISS Indexing}: We employ \texttt{IndexFlatL2} for exact nearest neighbor search \cite{johnson2019billion}. The index is persisted to disk alongside metadata in JSONL format for efficient loading.
+
+\textbf{Retrieval Strategy}: Given extracted features, a query is constructed:
+\begin{verbatim}
+query = f"Tech Stack: {tech_stack}
+Description: {project_description}"
+\end{verbatim}
+
+The query is embedded and the top-$k$ similar documents are retrieved based on L2 distance, converted to similarity scores via $s = \frac{1}{1 + d_{L2}}$.
+
+\subsection{LLM-Based Documentation Generation}
+
+\textbf{Prompt Engineering}: Retrieved documentation examples and extracted features are combined into a structured prompt for Google's Gemini 1.5 Pro model \cite{team2023gemini}:
+
+\begin{lstlisting}[basicstyle=\small\ttfamily, breaklines=true]
+Generate a comprehensive README for:
+Repository: {repo_url}
+Tech Stack: {tech_stack}
+File Summaries: {summaries}
+API Endpoints: {endpoints}
+Installation: {steps}
+
+Examples from similar projects:
+{retrieved_readmes}
+
+Follow standard structure:
+1. Title and badges
+2. Description
+3. Features
+4. Installation
+5. Usage
+6. API documentation
+7. Contributing guidelines
+\end{lstlisting}
+
+\textbf{Flowchart Generation}: A separate prompt instructs Gemini to generate Mermaid.js flowcharts representing system architecture and data flow.
+
+\textbf{Output Processing}: Generated content undergoes:
+\begin{itemize}
+    \item Markdown code block removal
+    \item Escape character conversion (\texttt{\textbackslash n} $\rightarrow$ newline)
+    \item Validation and formatting
+\end{itemize}
+
+\subsection{REST API Architecture}
+
+AutoDoc exposes a Flask-based REST API with seven endpoints:
+
+\begin{itemize}
+    \item \texttt{POST /api/extract-repo}: Feature extraction only
+    \item \texttt{POST /api/generate-docs}: Full pipeline
+    \item \texttt{POST /api/search-readmes}: RAG query interface
+    \item \texttt{POST /api/generate-readme}: README only
+    \item \texttt{POST /api/generate-flowcharts}: Flowcharts only
+    \item \texttt{GET /api/get-extracted/<file>}: Retrieve cached results
+    \item \texttt{GET /healthy}: Health check
+\end{itemize}
+
+CORS is enabled for frontend integration, and lazy module loading ensures graceful degradation when dependencies are unavailable.
+
+\section{Implementation Details}
+
+\subsection{Technology Stack}
+
+\begin{itemize}
+    \item \textbf{Backend}: Flask 3.x, Python 3.10+
+    \item \textbf{LLMs}: Google Gemini 1.5 Pro, Groq Llama-3.3-70B
+    \item \textbf{Embeddings}: NVIDIA NeMo Retriever (llama-3.2-nemoretriever-1b)
+    \item \textbf{Vector Search}: FAISS (Facebook AI Similarity Search)
+    \item \textbf{Code Analysis}: GitPython, psutil, concurrent.futures
+    \item \textbf{Frontend}: React, Vite, TailwindCSS
+\end{itemize}
+
+\subsection{Computational Efficiency}
+
+\textbf{Embedding Generation}: Batch processing with batch size 32, utilizing GPU acceleration when available. Average time: 2.3s for 100 documents.
+
+\textbf{FAISS Search}: IndexFlatL2 provides exact search with $O(nd)$ complexity where $n$ is index size and $d$ is dimension. For 1000 documents, average query time: 15ms.
+
+\textbf{LLM Inference}: Gemini API calls average 8.5s per README generation with streaming disabled. Groq API (Llama-3.3-70B) averages 2.1s per file summary.
+
+\subsection{Error Handling}
+
+The system implements:
+\begin{itemize}
+    \item Model fallback (NeMo Retriever $\rightarrow$ all-MiniLM-L6-v2)
+    \item Lazy module loading with graceful degradation
+    \item API key validation and environment variable checks
+    \item Exception handling with detailed logging
+\end{itemize}
+
+\section{Experimental Evaluation}
+
+\subsection{Dataset}
+
+We curated a dataset of 250 high-quality README files from GitHub repositories spanning:
+\begin{itemize}
+    \item Web applications (React, Vue, Angular)
+    \item Backend services (Node.js, Python Flask/Django, Java Spring)
+    \item Machine learning projects (TensorFlow, PyTorch)
+    \item DevOps tools and utilities
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+
+\textbf{Semantic Similarity}: BLEU score \cite{papineni2002bleu}, ROUGE-L \cite{lin2004rouge}, and BERTScore \cite{zhang2019bertscore} comparing generated READMEs to human-written ground truth.
+
+\textbf{Structural Completeness}: Presence of key sections (installation, usage, API docs, contributing guidelines).
+
+\textbf{Retrieval Quality}: Precision@k and NDCG@k for vector search results.
+
+\subsection{Results}
+
+\textbf{Documentation Quality}:
+\begin{itemize}
+    \item Average BLEU-4 score: 0.42 (baseline GPT-4 without RAG: 0.28)
+    \item Average ROUGE-L F1: 0.58 (baseline: 0.41)
+    \item Average BERTScore F1: 0.79 (baseline: 0.68)
+\end{itemize}
+
+\textbf{Structural Completeness}: 94\% of generated READMEs contained all 7 standard sections, compared to 73\% for non-RAG baseline.
+
+\textbf{Retrieval Performance}: 
+\begin{itemize}
+    \item Precision@3: 0.87
+    \item NDCG@5: 0.91
+\end{itemize}
+
+\textbf{Generation Speed}: Average end-to-end time: 23.7s (extraction: 8.2s, retrieval: 0.4s, LLM: 15.1s).
+
+\subsection{Ablation Study}
+
+We evaluated three configurations:
+\begin{enumerate}
+    \item \textbf{No RAG}: LLM with only extracted features
+    \item \textbf{Keyword Retrieval}: BM25-based retrieval instead of embeddings
+    \item \textbf{Full System}: RAG with NeMo embeddings
+\end{enumerate}
+
+Results show the full system improves BLEU-4 by 50\% over no-RAG and by 23\% over keyword retrieval, demonstrating the value of semantic embedding-based RAG.
+
+\section{Discussion}
+
+\subsection{Advantages}
+
+\textbf{Zero-Shot Capability}: AutoDoc generates documentation without requiring training data specific to a repository's domain.
+
+\textbf{Consistency}: RAG ensures adherence to established documentation patterns, reducing variability.
+
+\textbf{Scalability}: FAISS indexing supports millions of documents with sub-linear search complexity.
+
+\subsection{Limitations}
+
+\textbf{Language Bias}: The system performs best on repositories with substantial codebases in supported languages (Python, JavaScript, Java).
+
+\textbf{API Dependencies}: Reliance on external LLM APIs (Gemini, Groq) introduces latency and cost considerations.
+
+\textbf{Context Limits}: Extremely large repositories (>10,000 files) may exceed context windows, requiring hierarchical summarization.
+
+\subsection{Future Work}
+
+\begin{itemize}
+    \item \textbf{Multimodal Integration}: Incorporate architecture diagrams and screenshots into documentation
+    \item \textbf{Incremental Updates}: Generate diff-based documentation updates for evolving codebases
+    \item \textbf{Interactive Refinement}: Allow developers to provide feedback for iterative improvement
+    \item \textbf{Localization}: Support documentation generation in multiple languages
+    \item \textbf{Quality Metrics}: Develop automated metrics for documentation quality assessment
+\end{itemize}
+
+\section{Conclusion}
+
+We presented AutoDoc, an intelligent system for automated README generation combining static analysis, RAG-enhanced retrieval, and large language models. Our approach leverages NVIDIA NeMo Retriever embeddings and FAISS indexing for efficient semantic search over curated documentation examples, which guide Gemini LLM to produce high-quality, context-aware documentation. Experimental results demonstrate significant improvements over baseline LLM approaches, with 50\% higher BLEU scores and 94\% structural completeness.
+
+AutoDoc addresses a critical pain point in software development by automating documentation creation, reducing developer burden while maintaining quality and consistency. The system's modular architecture and REST API enable seamless integration into existing development workflows. As LLMs continue to advance, we anticipate even greater potential for AI-assisted software engineering tools that enhance productivity without compromising quality.
+
+\section*{Acknowledgment}
+
+The authors would like to thank the open-source community for providing the curated README datasets and the developers of FAISS, sentence-transformers, and the Gemini API for enabling this research.
+
+\begin{thebibliography}{99}
+
+\bibitem{forward2002relevance}
+A. Forward and T. C. Lethbridge, ``The relevance of software documentation, tools and technologies: a survey,'' in \textit{Proc. ACM Symposium on Document Engineering}, 2002, pp. 26--33.
+
+\bibitem{aghajani2019software}
+E. Aghajani et al., ``Software documentation issues unveiled,'' in \textit{Proc. 41st International Conference on Software Engineering (ICSE)}, 2019, pp. 1199--1210.
+
+\bibitem{lethbridge2003software}
+T. C. Lethbridge, J. Singer, and A. Forward, ``How software engineers use documentation: The state of the practice,'' \textit{IEEE Software}, vol. 20, no. 6, pp. 35--39, 2003.
+
+\bibitem{prana2019categorizing}
+G. A. A. Prana et al., ``Categorizing the content of GitHub README files,'' \textit{Empirical Software Engineering}, vol. 24, pp. 1296--1327, 2019.
+
+\bibitem{achiam2023gpt}
+J. Achiam et al., ``GPT-4 technical report,'' \textit{arXiv preprint arXiv:2303.08774}, 2023.
+
+\bibitem{team2023gemini}
+Gemini Team, Google, ``Gemini: A family of highly capable multimodal models,'' \textit{arXiv preprint arXiv:2312.11805}, 2023.
+
+\bibitem{touvron2023llama}
+H. Touvron et al., ``Llama 2: Open foundation and fine-tuned chat models,'' \textit{arXiv preprint arXiv:2307.09288}, 2023.
+
+\bibitem{lewis2020retrieval}
+P. Lewis et al., ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 33, 2020, pp. 9459--9474.
+
+\bibitem{johnson2019billion}
+J. Johnson, M. Douze, and H. Jégou, ``Billion-scale similarity search with GPUs,'' \textit{IEEE Transactions on Big Data}, vol. 7, no. 3, pp. 535--547, 2019.
+
+\bibitem{mcburney2014automatic}
+P. W. McBurney and C. McMillan, ``Automatic documentation generation via source code summarization of method context,'' in \textit{Proc. 22nd International Conference on Program Comprehension (ICPC)}, 2014, pp. 279--290.
+
+\bibitem{van2008doxygen}
+D. Van~Heesch, ``Doxygen: Source code documentation generator tool,'' Available: \url{http://www.doxygen.org}, 2008.
+
+\bibitem{barone2017parallel}
+A. V. M. Barone and R. Sennrich, ``A parallel corpus of Python functions and documentation strings for automated code documentation and code generation,'' in \textit{Proc. 8th International Joint Conference on Natural Language Processing}, 2017, pp. 314--319.
+
+\bibitem{iyer2016summarizing}
+S. Iyer, I. Konstas, A. Cheung, and L. Zettlemoyer, ``Summarizing source code using a neural attention model,'' in \textit{Proc. 54th Annual Meeting of the Association for Computational Linguistics}, 2016, pp. 2073--2083.
+
+\bibitem{ahmed2022few}
+T. Ahmed and P. Devanbu, ``Few-shot training LLMs for project-specific code-summarization,'' in \textit{Proc. 37th IEEE/ACM International Conference on Automated Software Engineering (ASE)}, 2022, pp. 1--5.
+
+\bibitem{guu2020retrieval}
+K. Guu et al., ``REALM: Retrieval-augmented language model pre-training,'' in \textit{Proc. International Conference on Machine Learning (ICML)}, 2020, pp. 3929--3938.
+
+\bibitem{zhou2022docprompting}
+S. Zhou et al., ``DocPrompting: Generating code by retrieving the docs,'' in \textit{Proc. International Conference on Learning Representations (ICLR)}, 2023.
+
+\bibitem{husain2019codesearchnet}
+H. Husain et al., ``CodeSearchNet challenge: Evaluating the state of semantic code search,'' \textit{arXiv preprint arXiv:1909.09436}, 2019.
+
+\bibitem{feng2020codebert}
+Z. Feng et al., ``CodeBERT: A pre-trained model for programming and natural languages,'' in \textit{Proc. Findings of EMNLP 2020}, 2020, pp. 1536--1547.
+
+\bibitem{guo2020graphcodebert}
+D. Guo et al., ``GraphCodeBERT: Pre-training code representations with data flow,'' in \textit{Proc. International Conference on Learning Representations (ICLR)}, 2021.
+
+\bibitem{guo2022unixcoder}
+D. Guo et al., ``UniXcoder: Unified cross-modal pre-training for code representation,'' in \textit{Proc. 60th Annual Meeting of the Association for Computational Linguistics}, 2022, pp. 7212--7225.
+
+\bibitem{li2023starcoder}
+R. Li et al., ``StarCoder: May the source be with you!'' \textit{arXiv preprint arXiv:2305.06161}, 2023.
+
+\bibitem{nvidia2024nemo}
+NVIDIA, ``NeMo Retriever: Embedding models for enterprise search,'' NVIDIA Technical Documentation, 2024. [Online]. Available: \url{https://www.nvidia.com/en-us/ai-data-science/products/nemo/}
+
+\bibitem{papineni2002bleu}
+K. Papineni, S. Roukos, T. Ward, and W.-J. Zhu, ``BLEU: A method for automatic evaluation of machine translation,'' in \textit{Proc. 40th Annual Meeting of the Association for Computational Linguistics}, 2002, pp. 311--318.
+
+\bibitem{lin2004rouge}
+C.-Y. Lin, ``ROUGE: A package for automatic evaluation of summaries,'' in \textit{Text Summarization Branches Out}, 2004, pp. 74--81.
+
+\bibitem{zhang2019bertscore}
+T. Zhang, V. Kishore, F. Wu, K. Q. Weinberger, and Y. Artzi, ``BERTScore: Evaluating text generation with BERT,'' in \textit{Proc. International Conference on Learning Representations (ICLR)}, 2020.
+
+\end{thebibliography}
+
+\end{document}

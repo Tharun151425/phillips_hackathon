@@ -1,0 +1,74 @@
+{
+  "file_tree": ".eslintrc.cjs.gitignoreLICENSEREADME.mdindex.htmlpackage-lock.jsonpackage.jsonsrc\\App.csssrc\\App.jsxsrc\\Components\\EventPlanner.csssrc\\Components\\EventPlanner.jsxsrc\\Components\\footer.jsxsrc\\Components\\useFetch.csssrc\\Components\\useFetch.jsxsrc\\index.csssrc\\main.jsxsrc\\public\\bighead.jpgsrc\\public\\food.svgsrc\\public\\head.jpgsrc\\public\\img1.jpgsrc\\public\\img2.jpgsrc\\public\\img3.jpgsrc\\public\\img4.jpgsrc\\public\\img5.jpgvite.config.js",
+  "metadata": {
+    "name": "lab3_eventplanner",
+    "description": null,
+    "homepage": null,
+    "license": null,
+    "scripts": {
+      "dev": "vite",
+      "build": "vite build",
+      "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+      "preview": "vite build; vite preview --host"
+    },
+    "dependencies": [
+      "react",
+      "react-dom"
+    ],
+    "devDependencies": [
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "eslint",
+      "eslint-plugin-react",
+      "eslint-plugin-react-hooks",
+      "eslint-plugin-react-refresh",
+      "vite"
+    ],
+    "contributors": []
+  },
+  "git_contributors": [
+    "Tharun M",
+    "Richa Arora",
+    "RichaArora1989",
+    "ibm-skills-network-bot"
+  ],
+  "file_summaries": [
+    "== Summary of LICENSE ==                                 Apache License Version 2.0, January 2004                        http://www.apache.org/licenses/   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION   1. Definitions.      \"License\" shall mean the terms and conditions for use, reproduction,      and distribution as defined by Sections 1 through 9 of this document.      \"Licensor\" shall mean the copyright owner or entity authorized by      the copyright owner that is granting the License.      \"Legal Entity\" shall mean the union of the acting entity and all      other entities that control, are controlled by, or are under common      control with that entity. For the purposes of this definition,      \"control\" means (i) the power, direct or indirect, to cause the      direction or management of such entity, whether by contract or      otherwise, or (ii) ownership of fifty percent (50%) or more of the      outstanding shares, or (iii) beneficial ownership of such entity.      \"You\" (or \"Your\") shall mean an individual or Legal Entity      exercising permissions granted by this License.      \"Source\" form shall mean the preferred form for making modifications,      including but not limited to software source code, documentation      source, and configuration files.      \"Object\" form shall mean any form resulting from mechanical",
+    "== Summary of package.json =={  \"name\": \"lab3_eventplanner\",  \"private\": true,  \"version\": \"0.0.0\",  \"type\": \"module\",  \"scripts\": {    \"dev\": \"vite\",    \"build\": \"vite build\",    \"lint\": \"eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0\",    \"preview\": \"vite build; vite preview --host\"  },  \"dependencies\": {    \"react\": \"^18.2.0\",    \"react-dom\": \"^18.2.0\"  },  \"devDependencies\": {    \"@types/react\": \"^18.2.66\",    \"@types/react-dom\": \"^18.2.22\",    \"@vitejs/plugin-react\": \"^4.2.1\",    \"eslint\": \"^8.57.0\",    \"eslint-plugin-react\": \"^7.34.1\",    \"eslint-plugin-react-hooks\": \"^4.6.0\",    \"eslint-plugin-react-refresh\": \"^0.4.6\",    \"vite\": \"^5.2.0\"  }}",
+    "== Summary of README.md ==# coding-project-template",
+    "== Summary of vite.config.js ==import { defineConfig } from 'vite'import react from '@vitejs/plugin-react'// https://vitejs.dev/config/export default defineConfig({  plugins: [react()],})",
+    "== Summary of App.css ==*{  margin: 0;  padding: 0;  box-sizing: border-box;}",
+    "== Summary of App.jsx ==import './App.css'import EventPlanner from './Components/EventPlanner'function App() {  return ( <> <EventPlanner/> </>  )}export default App",
+    "== Summary of index.css ==",
+    "== Summary of main.jsx ==import React from 'react'import ReactDOM from 'react-dom/client'import App from './App.jsx'// import UseFetch from './Components/useFetch.jsx'ReactDOM.createRoot(document.getElementById('root')).render(  <React.StrictMode>    {/* <UseFetch/> */}    <App></App>  </React.StrictMode>,)",
+    "== Summary of EventPlanner.css ==/* === GLOBAL STYLES === */:root {  --primary-color: #6c63ff;  --primary-dark: #5a52d5;  --primary-light: #8d85ff;  --accent-color: #ff6584;  --text-color: #333333;  --text-light: #666666;  --text-lighter: #999999;  --bg-color: #ffffff;  --bg-light: #f5f5f9;  --border-color: #e5e5e5;  --shadow-color: rgba(0, 0, 0, 0.1);  --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);  --card-hover-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);  --transition: all 0.3s ease;  --radius: 8px;}* {  margin: 0;  padding: 0;  box-sizing: border-box;}html {  scroll-behavior: smooth;}body {",
+    "== Summary of EventPlanner.jsx ==import React, { useState, useEffect } from 'react';import './EventPlanner.css';const EventPlanner = () => {  const [activeTestimonial, setActiveTestimonial] = useState(0);  const [formData, setFormData] = useState({    name: '',    email: '',    message: ''  });  const [isSubmitted, setIsSubmitted] = useState(false);  const [isMenuOpen, setIsMenuOpen] = useState(false);  const testimonials = [    {      text: \"Event Planner made organizing my wedding a breeze. Highly recommended!\",      author: \"Emily Johnson\",      role: \"Bride\"    },    {      text: \"I use Event Planner for all my corporate events. It saves me so much time and effort!\",      author: \"John Smith\",      role: \"Event Manager\"    },    {      text: \"The customizable templates saved our team countless hours of planning for our annual conference.\",      author: \"Sarah Davis\",      role: \"Marketing Director\"    }  ];",
+    "== Summary of footer.jsx ==function Footer(){    <footer className = \"footer\">    <p>        &copy;Event Planner Organization. All rights reserved.    </p>    </footer>}export default Footer",
+    "== Summary of useFetch.css ==@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,900;1,900&family=Noto+Sans:ital,wght@0,500;1,500&family=Work+Sans:ital,wght@0,900;1,900&family=Yantramanav:wght@100;300;400;500;700;900&display=swap');*{    --primary-color : #283618;    --secondary-color : #FEFAE0;    box-sizing: border-box;}.foods {    margin: 0;    padding: 0;    background-color: var(--primary-color);}h1 {    text-align: center;    padding: 20px;    font-size: 5rem;    color: #bc6c25;    font-family: \"Montserrat\", serif;    font-optical-sizing: auto;    font-weight: 500;    font-style:normal;}.container {    background-color: var(--primary-color);    display: flex;    flex-wrap: wrap;    justify-content: center;",
+    "== Summary of useFetch.jsx ==import React from 'react'import { useState, useEffect } from 'react'import './useFetch.css'const useFetch = () => {    const [data, setData] = useState(\"\");    useEffect(() => {        fetch(`https://api.npoint.io/9045c260b1565daa9e15`).then(r => r.json()).then(d => setData(d));        console.log(data);    }, [])    return (        <div className=\"foods\">            <h1>FOOD ITEMS</h1>            <div className=\"container\">                {data && data.map((e, index) =>                (                    <div className=\"element\">                        <h2 className=\"name\">{e.name}</h2>                        <img src={e.image} alt=\"\" className=\"image\" />                        <div className=\"info\">                            <div className=\"section\">                                <h3 className=\"subheading\">BENEFITS : </h3>                                <p>{e.benefits}</p>                            </div>                            <div className=\"section\">                                <h3 className=\"subheading\">IMPORTANCE : </h3>                                <p>{e.importance}</p>                            </div>                            <div className=\"section\">                                <h3 className=\"subheading\">BEST TIME TO INTAKE : </h3>"
+  ],
+  "original_readme": "# coding-project-template",
+  "features": [],
+  "env_variables": [],
+  "screenshots": [],
+  "project_observations": {
+    "total_files": 25,
+    "file_types": {
+      ".cjs": 1,
+      "": 2,
+      ".html": 1,
+      ".json": 2,
+      ".md": 1,
+      ".js": 1,
+      ".css": 4,
+      ".jsx": 5,
+      ".jpg": 7,
+      ".svg": 1
+    },
+    "main_language": "JavaScript/React",
+    "has_readme": true,
+    "has_license": true,
+    "has_package_json": true
+  }
+}

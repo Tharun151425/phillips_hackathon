@@ -1,0 +1,6 @@
+transformers
+langchain
+langchain-huggingface
+sentence-transformers
+scikit-learn
+requests

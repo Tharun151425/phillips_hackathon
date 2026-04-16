@@ -1,0 +1,76 @@
+{
+  "original_readme": "# \ud83c\udf7d\ufe0f SmartBite AI - Calorie Detection\n\n[\ud83d\udc49 Click here to check it out! \ud83c\udf7d\ufe0f\ud83d\ude80](https://smartbiteai.streamlit.app/)  \n\ud83d\udd17 GitHub Repo: [SmartBite-Calorie_Detection](https://github.com/Tharun151425/SmartBite-Calorie_Detection)\n\n---\n\n## \ud83d\udccc Project Overview\n\n**SmartBite AI** is an web app that combines calorie estimation using food recognition and fitness tracking to help users monitor their daily calorie intake and output. By using machine learning and real-time Fitbit integration, the platform offers personalized health insights \u2014 all in one place.\n\n---\n\n## \ud83d\ude80 Features\n\n\u2705 **Food Recognition** via AI (YOLOv8)  \n\u2705 **Calorie Estimation** based on detected food  \n\u2705 **User Authentication & History** using Supabase  \n\u2705 **Fitbit Integration** to sync steps, calories burned & distance  \n\u2705 **Daily Analytics Dashboard** with charts and trends  \n\u2705 **Cloud-hosted & Real-time** updates  \n\u2705 **Modular Codebase** for easy customization  \n\n---\n\n## \ud83c\udfd7\ufe0f Tech Stack\n\n### \ud83e\udde0 Machine Learning\n- **YOLOv8** from Ultralytics for food detection\n- **NumPy**, **OpenCV**, and **Pillow** for image processing\n\n### \ud83d\udda5\ufe0f Backend\n- **Python** for API and logic\n- **Supabase** for user authentication and real-time data storage\n- **RESTful API** for Fitbit integration\n\n### \ud83d\udcca Dashboard & Frontend\n- **Streamlit** for frontend and interactive visualization\n- **Plotly**, **Pandas**, **Seaborn** for data visualization\n- **extra-streamlit-components** for enhanced UI\n\n### \ud83d\udd17 API Integration\n- **Fitbit Web API** to fetch:\n  - Steps walked\n  - Distance covered\n  - Calories burned\n\n---\n\n## \ud83d\udcf8 Screenshots\n### Login Page :\n![Login Page](public/1.jpg)    \n### Food Detection with Calorie Estimation :\n![Food Detection with Calories](public/2.jpg)  \n### Analytics Dashboard :\n![Analytics Dashboard](public/3.jpg)  \n### Analysis History :\n![Analysis History](public/3.5.jpg)  \n### Fitbit Access token :\n![Fitbit Access token](public/4.jpg)\n### Fitbit Data Integration :\n![Fitbit Data Integration](public/5.jpg)  \n\n\n## \ud83d\udee0\ufe0f Installation\n\n### 1\ufe0f\u20e3 Clone the Repository\n\n```bash\ngit clone https://github.com/Tharun151425/SmartBite-Calorie_Detection.git\ncd SmartBite-Calorie_Detection\n```\n\n### 2\ufe0f\u20e3 Set Up Environment\n\nInstall all required dependencies (Python 3.10+ is recommended):\n\n```bash\npip install -r requirements.txt\n```\n\n### 3\ufe0f\u20e3 Configure Environment Variables\n\nCreate a `.env` file in the root directory and add your Supabase and Fitbit credentials:\n\n```env\nSUPABASE_URL=your_supabase_url\nSUPABASE_KEY=your_anon_key\n```\n\nYou may also need to configure your Fitbit app to redirect to your local or deployed URL and generate tokens manually for first-time setup.\n\n### 4\ufe0f\u20e3 Run the App Locally\n\nLaunch the Streamlit application:\n\n```bash\nstreamlit run stream_ai.py\n```\n\n---\n\n## \ud83d\udce6 Usage\n\n1. **Log in or Sign up** to create a personal account.\n2. **Upload a food image** using the interface.\n3. The app will:\n   - Run food detection on the image using YOLOv8\n   - Estimate calorie content of the food\n   - Log the meal and calories consumed to Supabase\n4. The dashboard will fetch:\n   - Your daily Fitbit data (steps, distance, calories burned)\n   - Your daily calorie consumption\n5. View visual insights in real-time through the interactive dashboard.\n   \n---\n## \ud83e\udd1d How to Contribute\n\nWe welcome contributions from developers, designers, and health enthusiasts alike!\n\n### \ud83d\ude80 Steps to Contribute:\n\n1. **Fork** the repository\n\n```bash\ngit clone https://github.com/Tharun151425/SmartBite-Calorie_Detection.git\n```\n\n2. **Create a new branch**\n\n```bash\ngit checkout -b feature-name\n```\n\n3. **Make your changes** and commit\n\n```bash\ngit add .\ngit commit -m \"\u2728 Add new feature or fix\"\n```\n\n4. **Push to your fork**\n\n```bash\ngit push origin feature-name\n```\n\n5. **Open a Pull Request** on the main repository\n\nWe'll review it as soon as possible. Thank you for contributing! \ud83d\ude4c\n\n---\n\n### \ud83d\udca1 Tips for a Great Contribution:\n\n- Follow the existing **code structure** and **naming conventions**\n- Test your changes before submitting\n- Add helpful **comments** and **docstrings**\n- Include relevant screenshots or logs if applicable\n- Keep PRs focused on one issue or feature at a time\n\n---\n\n## \ud83d\udcec Contact\n\nFeel free to reach out if you have any questions, ideas, or just want to connect!\n\n- \ud83d\udc68\u200d\ud83d\udcbb **Name**: Tharunkrishna M  \n- \ud83d\udce7 **Email**: [tharunm1514@gmail.com](mailto:tharun151425@gmail.com)  \n- \ud83d\udc19 **GitHub**: [@Tharun151425](https://github.com/Tharun151425)  \n- \ud83d\udcbc **LinkedIn**: [Tharunkrishna M](https://www.linkedin.com/in/tharunkrishna-m/)\n\n---\nWhether it's feedback, a collaboration idea, or just a hello \u2014 your message is always welcome!\n",
+  "file_tree": ".gitignore\n.streamlit\\config.toml\nREADME.md\nai_model.py\napi_info.py\nbest.pt\nfitbit.py\nlast.pt\npackages.txt\npublic\\1.jpg\npublic\\2.jpg\npublic\\3.5.jpg\npublic\\3.jpg\npublic\\4.jpg\npublic\\5.jpg\nrequirements.txt\nstream_ai.py",
+  "file_summaries": [
+    {
+      "file": "SmartBite-Calorie_Detection\\ai_model.py",
+      "technical_summary": "This file contains a Python script that uses the YOLO model for food detection in images. It loads a pre-trained model and uses it to detect food items in an input image. The detected food items are then saved as an annotated image.",
+      "file_role": "model"
+    },
+    {
+      "file": "SmartBite-Calorie_Detection\\api_info.py",
+      "technical_summary": "This file contains a Python script that provides functions for interacting with a Supabase database. It includes functions for fetching data, getting the current timestamp, and getting the calorie consumption for a given user.",
+      "file_role": "service"
+    },
+    {
+      "file": "SmartBite-Calorie_Detection\\fitbit.py",
+      "technical_summary": "This file contains a Python script that provides functions for interacting with the Fitbit API. It includes functions for getting a Fitbit token, getting the steps covered by a user, and updating the daily steps and distance.",
+      "file_role": "service"
+    },
+    {
+      "file": "SmartBite-Calorie_Detection\\README.md",
+      "technical_summary": "This file contains a Markdown document that provides an overview of the SmartBite AI project. It includes information about the project's features, functionality, and links to relevant resources.",
+      "file_role": "doc"
+    },
+    {
+      "file": "SmartBite-Calorie_Detection\\stream_ai.py",
+      "technical_summary": "This file contains a Python script that uses the Streamlit library to create a web application for the SmartBite AI project. It includes functions for configuring the page, initializing the Supabase client, and displaying the application's UI.",
+      "file_role": "page"
+    }
+  ],
+  "project_observations": {
+    "total_files": 17,
+    "file_types": {
+      "": 1,
+      ".py": 4,
+      ".pt": 2,
+      ".txt": 2,
+      ".md": 1,
+      ".toml": 1,
+      ".jpg": 6
+    },
+    "main_language": "Python",
+    "has_readme": true,
+    "has_package_json": false
+  },
+  "tech_stack": [
+    "Python"
+  ],
+  "usage_examples": [
+    "Visit http://localhost:8501 to access the SmartBite web application",
+    "Upload an image of a meal to detect the food items and estimate calorie consumption",
+    "Create an account and log in to view your daily steps and distance covered, as well as your calorie consumption history",
+    "Use the application to track your daily food intake and monitor your progress towards your fitness goals",
+    "Explore the application's features, such as fetching data from the Supabase database and updating your daily steps and distance"
+  ],
+  "installation_steps": [
+    "1. Clone the SmartBite-Calorie_Detection repository from GitHub using the command: git clone https://github.com/your-username/SmartBite-Calorie_Detection.git",
+    "2. Install the required dependencies by running the command: pip install -r requirements.txt",
+    "3. Install Streamlit by running the command: pip install streamlit",
+    "4. Create a Supabase account and initialize a new project to obtain the API keys and credentials",
+    "5. Create a Fitbit account and register an application to obtain the client ID and client secret",
+    "6. Update the api_info.py and fitbit.py files with your Supabase and Fitbit API credentials",
+    "7. Run the Streamlit application using the command: streamlit run stream_ai.py"
+  ],
+  "api_endpoints": [],
+  "screenshots": [],
+  "contributors": [
+    "Tharun M"
+  ],
+  "demo_url": "https://smartbiteai.streamlit.app/",
+  "test_info": {
+    "frameworks": [],
+    "has_tests": false,
+    "test_scripts": []
+  }
+}

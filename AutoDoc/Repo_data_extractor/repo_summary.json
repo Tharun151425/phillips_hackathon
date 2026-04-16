@@ -1,0 +1,411 @@
+{
+  "file_summaries": [
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/README.md",
+      "language": "unknown",
+      "summary": "Documentation (Markdown); e.g. '# agri-connect'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/tailwind.config.js",
+      "language": "javascript",
+      "summary": "javascript file; e.g. '/** @type {import('tailwindcss').Config} */'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/vite.config.js",
+      "language": "javascript",
+      "summary": "javascript file; e.g. 'import { defineConfig } from 'vite''",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/README.md",
+      "language": "unknown",
+      "summary": "Documentation (Markdown); e.g. '# React + Vite'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/package.json",
+      "language": "unknown",
+      "summary": "JSON config/data; e.g. '{'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/eslint.config.js",
+      "language": "javascript",
+      "summary": "javascript file; e.g. 'import js from '@eslint/js''",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/postcss.config.js",
+      "language": "javascript",
+      "summary": "javascript file; e.g. 'export default {'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/firebaseFunctions/fetchUser.js",
+      "language": "javascript",
+      "summary": "javascript file; e.g. 'import { onAuthStateChanged } from \"firebase/auth\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/firebaseFunctions/firebaseConfig.js",
+      "language": "javascript",
+      "summary": "javascript file; e.g. 'import { initializeApp } from \"firebase/app\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/firebaseFunctions/cropFarmer.js",
+      "language": "javascript",
+      "summary": "javascript file; e.g. 'import { db } from \"./firebaseConfig.js\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/firebaseFunctions/firebaseTesting.js",
+      "language": "javascript",
+      "summary": "javascript file; e.g. 'import { Farmer, Crop } from \"./cropFarmer.js\"; // Ensure the classes are imported correctly'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/main.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import { createRoot } from \"react-dom/client\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/App.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import \"./App.css\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/components/Navbar/Navbar.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React, { useEffect, useState } from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/components/Footer/Footer.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/components/ScrollToTop/ScrollToTop.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import { useEffect } from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/Schemes/Schemes.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/Home/Home.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React, { useEffect } from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/Contact/Contact.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React, { useState } from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/Learn/Learn.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/Prediction/Predictor.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React, { useState } from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/MarketPlace/BuyerMarket.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React, { useState, useEffect } from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/MarketPlace/Modal.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/MarketPlace/FarmerMarket.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React, { useState, useEffect } from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/About/About.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React, { useState } from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/Profile/PublicFarmerProfile.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React, { useEffect, useState } from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/Profile/FarmerProfile.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React, { useState, useEffect } from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/Profile/BuyerProfile.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/CropHealth/CropHealth.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React, { useState, useEffect, useRef } from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/frontend/src/pages/Login/Login.jsx",
+      "language": "javascript",
+      "summary": "React component; e.g. 'import React, { useState } from \"react\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/backend/index.js",
+      "language": "javascript",
+      "summary": "javascript file; e.g. 'import express from \"express\";'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/backend/package.json",
+      "language": "unknown",
+      "summary": "JSON config/data; e.g. '{'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/model-backend/server.js",
+      "language": "javascript",
+      "summary": "javascript file; e.g. '// server.mjs'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/model-backend/predict.py",
+      "language": "python",
+      "summary": "python file; e.g. '# predict.py'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/model-backend/package.json",
+      "language": "unknown",
+      "summary": "JSON config/data; e.g. '{'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/flask-backend/run.py",
+      "language": "python",
+      "summary": "python file; e.g. 'from app import create_app'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/flask-backend/app/models.py",
+      "language": "python",
+      "summary": "python file; e.g. 'import joblib'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/flask-backend/app/preprocess.py",
+      "language": "python",
+      "summary": "python file; e.g. 'def validate_input(data):'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/flask-backend/app/__init__.py",
+      "language": "python",
+      "summary": "python file; e.g. 'from flask import Flask'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/flask-backend/app/routes.py",
+      "language": "python",
+      "summary": "python file; e.g. 'from flask import Blueprint, request, jsonify'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/model/predict-test-data.py",
+      "language": "python",
+      "summary": "python file; e.g. 'import pandas as pd'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/model/custom-parameters.py",
+      "language": "python",
+      "summary": "python file; e.g. 'from flask import Flask, request, jsonify'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/model/train-model.py",
+      "language": "python",
+      "summary": "python file; e.g. 'import pandas as pd'",
+      "llm_raw": ""
+    },
+    {
+      "file": "/var/folders/7y/t8pq59p95tz5019k9v36l7n00000gn/T/repo_clone_8f8p47a1/model/process-data.py",
+      "language": "python",
+      "summary": "python file; e.g. 'import pandas as pd'",
+      "llm_raw": ""
+    }
+  ],
+  "readme_draft": "README generation requires GROQ_API_KEY. Run with an API key to get a full README draft.",
+  "file_tree": ".gitignore\nREADME.md\nbackend/index.js\nbackend/package-lock.json\nbackend/package.json\nflask-backend/Procfile\nflask-backend/app/__init__.py\nflask-backend/app/models.py\nflask-backend/app/preprocess.py\nflask-backend/app/routes.py\nflask-backend/models/label_encoders.joblib\nflask-backend/models/xgboost_model_max_price.joblib\nflask-backend/requirements.txt\nflask-backend/run.py\nfrontend/README.md\nfrontend/eslint.config.js\nfrontend/firebaseFunctions/cropFarmer.js\nfrontend/firebaseFunctions/fetchUser.js\nfrontend/firebaseFunctions/firebaseConfig.js\nfrontend/firebaseFunctions/firebaseTesting.js\nfrontend/index.html\nfrontend/package-lock.json\nfrontend/package.json\nfrontend/postcss.config.js\nfrontend/public/logo.svg\nfrontend/public/pfp.jpg\nfrontend/src/App.css\nfrontend/src/App.jsx\nfrontend/src/assets/plant.jpg",
+  "metadata": {},
+  "git_contributors": [
+    "VishalBhat07",
+    "SRNI-2005",
+    "Vishal Bhat"
+  ],
+  "extractor_file_summaries": [
+    "== Summary of README.md ==\n# agri-connect\n",
+    "== Summary of tailwind.config.js ==\n/** @type {import('tailwindcss').Config} */\nimport flowbite from \"flowbite/plugin\";\n\nexport default {\n  content: [\n    \"./index.html\",\n    \"./src/**/*.{js,ts,jsx,tsx}\",\n    \"node_modules/flowbite-react/**/*.{js,jsx,ts,tsx}\", // Include Flowbite React components\n  ],\n  theme: {\n    extend: {},\n  },\n  plugins: [\n    flowbite, // Use imported plugin\n  ],\n};\n",
+    "== Summary of vite.config.js ==\nimport { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\n\n// https://vite.dev/config/\nexport default defineConfig({\n  plugins: [react()],\n})\n",
+    "== Summary of README.md ==\n# React + Vite\n\nThis template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.\n\nCurrently, two official plugins are available:\n\n- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh\n- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh\n",
+    "== Summary of package.json ==\n{\n  \"name\": \"frontend\",\n  \"private\": true,\n  \"version\": \"0.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"lint\": \"eslint .\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"@fortawesome/fontawesome-svg-core\": \"^6.7.1\",\n    \"@fortawesome/free-solid-svg-icons\": \"^6.7.2\",\n    \"@fortawesome/react-fontawesome\": \"^0.2.2\",\n    \"@radix-ui/react-select\": \"^2.1.4\",\n    \"aos\": \"^2.3.4\",\n    \"autoprefixer\": \"^10.4.20\",\n    \"axios\": \"^1.7.9\",\n    \"firebase\": \"^11.1.0\",\n    \"flowbite\": \"^2.5.2\",\n    \"flowbite-react\": \"^0.10.2\",\n    \"framer-motion\": \"^11.15.0\",\n    \"leaflet\": \"^1.9.4\",\n    \"lucide-react\": \"^0.468.0\",\n    \"postcss\": \"^8.4.49\",\n    \"react\": \"^18.3.1\",\n    \"react-dom\": \"^18.3.1\",\n    \"react-markdown\": \"^9.0.1\",\n    \"react-router-dom\": \"^7.0.2\",\n",
+    "== Summary of eslint.config.js ==\nimport js from '@eslint/js'\nimport globals from 'globals'\nimport react from 'eslint-plugin-react'\nimport reactHooks from 'eslint-plugin-react-hooks'\nimport reactRefresh from 'eslint-plugin-react-refresh'\n\nexport default [\n  { ignores: ['dist'] },\n  {\n    files: ['**/*.{js,jsx}'],\n    languageOptions: {\n      ecmaVersion: 2020,\n      globals: globals.browser,\n      parserOptions: {\n        ecmaVersion: 'latest',\n        ecmaFeatures: { jsx: true },\n        sourceType: 'module',\n      },\n    },\n    settings: { react: { version: '18.3' } },\n    plugins: {\n      react,\n      'react-hooks': reactHooks,\n      'react-refresh': reactRefresh,\n    },\n    rules: {\n      ...js.configs.recommended.rules,\n      ...react.configs.recommended.rules,\n      ...react.configs['jsx-runtime'].rules,\n      ...reactHooks.configs.recommended.rules,\n",
+  ],
+  "original_readme": "# agri-connect",
+  "features": [],
+  "env_variables": [],
+  "screenshots": [
+    "frontend/src/assets/plant.jpg",
+    "frontend/src/assets/plantbg.jpg"
+  ],
+  "project_observations": {
+    "total_files": 76,
+    "file_types": {
+      ".md": 2,
+      "": 2,
+      ".html": 1,
+      ".js": 10,
+      ".json": 7,
+      ".jpg": 3,
+      ".svg": 1,
+      ".css": 7,
+      ".jsx": 19,
+      ".avif": 1,
+      ".txt": 3,
+      ".py": 10,
+      ".joblib": 8,
+      ".csv": 2
+    },
+    "main_language": "JavaScript/React",
+    "has_readme": true,
+    "has_license": false,
+    "has_package_json": false
+  },
+  "installation_steps": [],
+  "usage_examples": [],
+  "api_endpoints": [],
+  "project_description": "# agri-connect",
+  "demo_url": "",
+  "known_issues": [],
+  "test_info": {
+    "test_command": "",
+    "readme_test_section": ""
+  },
+  "extractor_payload": {
+    "file_tree": ".gitignore\nREADME.md\nbackend/index.js\nbackend/package-lock.json\nbackend/package.json\nflask-backend/Procfile\nflask-backend/app/__init__.py\nflask-backend/app/models.py\nflask-backend/app/preprocess.py\nflask-backend/app/routes.py\nflask-backend/models/label_encoders.joblib\nflask-backend/models/xgboost_model_max_price.joblib\nflask-backend/requirements.txt\nflask-backend/run.py\nfrontend/README.md\nfrontend/eslint.config.js\nfrontend/firebaseFunctions/cropFarmer.js\nfrontend/firebaseFunctions/fetchUser.js\n",
+    "metadata": {},
+    "git_contributors": [
+      "VishalBhat07",
+      "SRNI-2005",
+      "Vishal Bhat"
+    ],
+    "file_summaries": [
+      "== Summary of README.md ==\n# agri-connect\n",
+      "== Summary of tailwind.config.js ==\n/** @type {import('tailwindcss').Config} */\nimport flowbite from \"flowbite/plugin\";\n\nexport default {\n  content: [\n    \"./index.html\",\n    \"./src/**/*.{js,ts,jsx,tsx}\",\n    \"node_modules/flowbite-react/**/*.{js,jsx,ts,tsx}\", // Include Flowbite React components\n  ],\n  theme: {\n    extend: {},\n  },\n  plugins: [\n    flowbite, // Use imported plugin\n  ],\n};\n",
+      "== Summary of vite.config.js ==\nimport { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\n\n// https://vite.dev/config/\nexport default defineConfig({\n  plugins: [react()],\n})\n",
+      "== Summary of README.md ==\n# React + Vite\n\nThis template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.\n\nCurrently, two official plugins are available:\n\n- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh\n- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh\n",
+      "== Summary of package.json ==\n{\n  \"name\": \"frontend\",\n  \"private\": true,\n  \"version\": \"0.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"lint\": \"eslint .\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"@fortawesome/fontawesome-svg-core\": \"^6.7.1\",\n    \"@fortawesome/free-solid-svg-icons\": \"^6.7.2\",\n    \"@fortawesome/react-fontawesome\": \"^0.2.2\",\n    \"@radix-ui/react-select\": \"^2.1.4\",\n    \"aos\": \"^2.3.4\",\n    \"autoprefixer\": \"^10.4.20\",\n    \"axios\": \"^1.7.9\",\n    \"firebase\": \"^11.1.0\",\n    \"flowbite\": \"^2.5.2\",\n    \"flowbite-react\": \"^0.10.2\",\n    \"framer-motion\": \"^11.15.0\",\n    \"leaflet\": \"^1.9.4\",\n    \"lucide-react\": \"^0.468.0\",\n    \"postcss\": \"^8.4.49\",\n    \"react\": \"^18.3.1\",\n    \"react-dom\": \"^18.3.1\",\n    \"react-markdown\": \"^9.0.1\",\n    \"react-router-dom\": \"^7.0.2\",\n",
+      "== Summary of eslint.config.js ==\nimport js from '@eslint/js'\nimport globals from 'globals'\nimport react from 'eslint-plugin-react'\nimport reactHooks from 'eslint-plugin-react-hooks'\nimport reactRefresh from 'eslint-plugin-react-refresh'\n\nexport default [\n  { ignores: ['dist'] },\n  {\n    files: ['**/*.{js,jsx}'],\n    languageOptions: {\n      ecmaVersion: 2020,\n      globals: globals.browser,\n      parserOptions: {\n        ecmaVersion: 'latest',\n        ecmaFeatures: { jsx: true },\n        sourceType: 'module',\n      },\n    },\n    settings: { react: { version: '18.3' } },\n    plugins: {\n      react,\n      'react-hooks': reactHooks,\n      'react-refresh': reactRefresh,\n    },\n    rules: {\n      ...js.configs.recommended.rules,\n      ...react.configs.recommended.rules,\n      ...react.configs['jsx-runtime'].rules,\n      ...reactHooks.configs.recommended.rules,\n",
+      "== Summary of postcss.config.js ==\nexport default {\n  plugins: {\n    tailwindcss: {},\n    autoprefixer: {},\n  },\n}\n",
+    ],
+    "original_readme": "# agri-connect",
+    "features": [],
+    "env_variables": [],
+    "screenshots": [
+      "frontend/src/assets/plant.jpg",
+      "frontend/src/assets/plantbg.jpg"
+    ],
+    "project_observations": {
+      "total_files": 76,
+      "file_types": {
+        ".md": 2,
+        "": 2,
+        ".html": 1,
+        ".js": 10,
+        ".json": 7,
+        ".jpg": 3,
+        ".svg": 1,
+        ".css": 7,
+        ".jsx": 19,
+        ".avif": 1,
+        ".txt": 3,
+        ".py": 10,
+        ".joblib": 8,
+        ".csv": 2
+      },
+      "main_language": "JavaScript/React",
+      "has_readme": true,
+      "has_license": false,
+      "has_package_json": false
+    },
+    "installation_steps": [],
+    "usage_examples": [],
+    "api_endpoints": [],
+    "project_description": "# agri-connect",
+    "demo_url": "",
+    "known_issues": [],
+    "test_info": {
+      "test_command": "",
+      "readme_test_section": ""
+    }
+  },
+  "fake_repo_details": {
+    "tech_stack": [],
+    "marketing_blurb": "A unknown based project scaffold with sensible defaults.",
+    "suggested_badges": [
+      "build:passing",
+      "license:MIT",
+      "coverage:unknown"
+    ],
+    "example_contributors": [
+      "Jane Developer - Lead",
+      "Sam Maintainer - Contributor"
+    ],
+    "recommended_deployment": "Vercel or Netlify (static/Next.js)",
+    "example_env": {
+      "NEXT_PUBLIC_API_URL": "https://api.example.com",
+      "SANITY_API_READ_TOKEN": "REDACTED"
+    },
+    "contribution_guidelines": [
+      "Open issues for new features",
+      "Follow code style and run linters",
+      "Add tests for new logic"
+    ],
+    "plausible_sponsors": "Supported by local CS club and cloud credits from common providers.",
+    "suggested_roadmap": [
+      "Improve CI, 2 weeks",
+      "Add end-to-end tests, 4 weeks",
+      "Polish docs, 1 week"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+unsloth-env
+unsloth_compiled_cache
+.ipynb_checkpoints
+venv
+__pycache__
+.env

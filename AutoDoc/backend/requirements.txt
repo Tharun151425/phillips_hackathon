@@ -1,0 +1,10 @@
+Flask
+Flask-CORS
+gitpython
+groq
+psutil
+python-dotenv
+google-genai
+sentence-transformers
+faiss-cpu
+numpy

@@ -1,0 +1,309 @@
+{
+  "original_readme": "<h1 align=\"center\">\n  <img src=\"labelme/icons/icon-256.png\" width=\"200\" height=\"200\"><br/>labelme\n</h1>\n\n<h4 align=\"center\">\n  Image Polygonal Annotation with Python\n</h4>\n\n<div align=\"center\">\n  <a href=\"https://pypi.python.org/pypi/labelme\"><img src=\"https://img.shields.io/pypi/v/labelme.svg\"></a>\n  <!-- <a href=\"https://pypi.org/project/labelme\"><img src=\"https://img.shields.io/pypi/pyversions/labelme.svg\"></a> -->\n  <a href=\"https://github.com/wkentaro/labelme/actions\"><img src=\"https://github.com/wkentaro/labelme/actions/workflows/ci.yml/badge.svg?branch=main&event=push\"></a>\n  <a href=\"https://discord.com/invite/uAjxGcJm83\"><img src=\"https://dcbadge.limes.pink/api/server/uAjxGcJm83?style=flat\"></a>\n</div>\n\n<div align=\"center\">\n  <a href=\"#installation\"><b>Installation</b></a>\n  | <a href=\"#usage\"><b>Usage</b></a>\n  | <a href=\"#examples\"><b>Examples</b></a>\n  <!-- | <a href=\"https://github.com/wkentaro/labelme/discussions\"><b>Community</b></a> -->\n  <!-- | <a href=\"https://www.youtube.com/playlist?list=PLI6LvFw0iflh3o33YYnVIfOpaO0hc5Dzw\"><b>Youtube FAQ</b></a> -->\n</div>\n\n<br/>\n\n<div align=\"center\">\n  <img src=\"examples/instance_segmentation/.readme/annotation.jpg\" width=\"70%\">\n</div>\n\n## Description\n\nLabelme is a graphical image annotation tool inspired by <http://labelme.csail.mit.edu>.  \nIt is written in Python and uses Qt for its graphical interface.\n\n<img src=\"examples/instance_segmentation/data_dataset_voc/JPEGImages/2011_000006.jpg\" width=\"19%\" /> <img src=\"examples/instance_segmentation/data_dataset_voc/SegmentationClass/2011_000006.png\" width=\"19%\" /> <img src=\"examples/instance_segmentation/data_dataset_voc/SegmentationClassVisualization/2011_000006.jpg\" width=\"19%\" /> <img src=\"examples/instance_segmentation/data_dataset_voc/SegmentationObject/2011_000006.png\" width=\"19%\" /> <img src=\"examples/instance_segmentation/data_dataset_voc/SegmentationObjectVisualization/2011_000006.jpg\" width=\"19%\" />  \n<i>VOC dataset example of instance segmentation.</i>\n\n<img src=\"examples/semantic_segmentation/.readme/annotation.jpg\" width=\"30%\" /> <img src=\"examples/bbox_detection/.readme/annotation.jpg\" width=\"30%\" /> <img src=\"examples/classification/.readme/annotation_cat.jpg\" width=\"35%\" />  \n<i>Other examples (semantic segmentation, bbox detection, and classification).</i>\n\n<img src=\"https://user-images.githubusercontent.com/4310419/47907116-85667800-de82-11e8-83d0-b9f4eb33268f.gif\" width=\"30%\" /> <img src=\"https://user-images.githubusercontent.com/4310419/47922172-57972880-deae-11e8-84f8-e4324a7c856a.gif\" width=\"30%\" /> <img src=\"https://user-images.githubusercontent.com/14256482/46932075-92145f00-d080-11e8-8d09-2162070ae57c.png\" width=\"32%\" />  \n<i>Various primitives (polygon, rectangle, circle, line, and point).</i>\n\n\n## Features\n\n- [x] Image annotation for polygon, rectangle, circle, line and point. ([tutorial](examples/tutorial))\n- [x] Image flag annotation for classification and cleaning. ([#166](https://github.com/wkentaro/labelme/pull/166))\n- [x] Video annotation. ([video annotation](examples/video_annotation))\n- [x] GUI customization (predefined labels / flags, auto-saving, label validation, etc). ([#144](https://github.com/wkentaro/labelme/pull/144))\n- [x] Exporting VOC-format dataset for semantic/instance segmentation. ([semantic segmentation](examples/semantic_segmentation), [instance segmentation](examples/instance_segmentation))\n- [x] Exporting COCO-format dataset for instance segmentation. ([instance segmentation](examples/instance_segmentation))\n\n\n## Installation\n\nThere are 3 options to install labelme:\n\n### Option 1: Using pip\n\nFor more detail, check [\"Install Labelme using Terminal\"](https://www.labelme.io/docs/install-labelme-terminal)\n\n```bash\npip install labelme\n\n# To install the latest version from GitHub:\n# pip install git+https://github.com/wkentaro/labelme.git\n```\n\n### Option 2: Using standalone executable (Easiest)\n\nIf you're willing to invest in the convenience of simple installation without any dependencies (Python, Qt),\nyou can download the standalone executable from [\"Install Labelme as App\"](https://www.labelme.io/docs/install-labelme-app).\n\nIt's a one-time payment for lifetime access, and it helps us to maintain this project.\n\n### Option 3: Using a package manager in each Linux distribution\n\nIn some Linux distributions, you can install labelme via their package managers (e.g., apt, pacman). The following systems are currently available:\n\n[![Packaging status](https://repology.org/badge/vertical-allrepos/labelme.svg)](https://repology.org/project/labelme/versions)\n\n## Usage\n\nRun `labelme --help` for detail.  \nThe annotations are saved as a [JSON](http://www.json.org/) file.\n\n```bash\nlabelme  # just open gui\n\n# tutorial (single image example)\ncd examples/tutorial\nlabelme apc2016_obj3.jpg  # specify image file\nlabelme apc2016_obj3.jpg -O apc2016_obj3.json  # close window after the save\nlabelme apc2016_obj3.jpg --nodata  # not include image data but relative image path in JSON file\nlabelme apc2016_obj3.jpg \\\n  --labels highland_6539_self_stick_notes,mead_index_cards,kong_air_dog_squeakair_tennis_ball  # specify label list\n\n# semantic segmentation example\ncd examples/semantic_segmentation\nlabelme data_annotated/  # Open directory to annotate all images in it\nlabelme data_annotated/ --labels labels.txt  # specify label list with a file\n```\n\n### Command Line Arguments\n- `--output` specifies the location that annotations will be written to. If the location ends with .json, a single annotation will be written to this file. Only one image can be annotated if a location is specified with .json. If the location does not end with .json, the program will assume it is a directory. Annotations will be stored in this directory with a name that corresponds to the image that the annotation was made on.\n- The first time you run labelme, it will create a config file in `~/.labelmerc`. You can edit this file and the changes will be applied the next time that you launch labelme. If you would prefer to use a config file from another location, you can specify this file with the `--config` flag.\n- Without the `--nosortlabels` flag, the program will list labels in alphabetical order. When the program is run with this flag, it will display labels in the order that they are provided.\n- Flags are assigned to an entire image. [Example](examples/classification)\n- Labels are assigned to a single polygon. [Example](examples/bbox_detection)\n\n### FAQ\n\n- **How to convert JSON file to numpy array?** See [examples/tutorial](examples/tutorial#convert-to-dataset).\n- **How to load label PNG file?** See [examples/tutorial](examples/tutorial#how-to-load-label-png-file).\n- **How to get annotations for semantic segmentation?** See [examples/semantic_segmentation](examples/semantic_segmentation).\n- **How to get annotations for instance segmentation?** See [examples/instance_segmentation](examples/instance_segmentation).\n\n\n## Examples\n\n* [Image Classification](examples/classification)\n* [Bounding Box Detection](examples/bbox_detection)\n* [Semantic Segmentation](examples/semantic_segmentation)\n* [Instance Segmentation](examples/instance_segmentation)\n* [Video Annotation](examples/video_annotation)\n\n\n## How to build standalone executable\n\n```bash\nLABELME_PATH=./labelme\nOSAM_PATH=$(python -c 'import os, osam; print(os.path.dirname(osam.__file__))')\npyinstaller labelme/labelme/__main__.py \\\n  --name=Labelme \\\n  --windowed \\\n  --noconfirm \\\n  --specpath=build \\\n  --add-data=$(OSAM_PATH)/_models/yoloworld/clip/bpe_simple_vocab_16e6.txt.gz:osam/_models/yoloworld/clip \\\n  --add-data=$(LABELME_PATH)/config/default_config.yaml:labelme/config \\\n  --add-data=$(LABELME_PATH)/icons/*:labelme/icons \\\n  --add-data=$(LABELME_PATH)/translate/*:translate \\\n  --icon=$(LABELME_PATH)/icons/icon-256.png \\\n  --onedir\n```\n\n\n## Acknowledgement\n\nThis repo is the fork of [mpitid/pylabelme](https://github.com/mpitid/pylabelme).\n",
+  "file_tree": ".git-blame-ignore-revs\n.github/ISSUE_TEMPLATE/1.bug_report.yml\n.github/ISSUE_TEMPLATE/config.yml\n.github/workflows/ci.yml\n.gitignore\n.gitmodules\n.python-version\nCITATION.cff\nLICENSE\nMakefile\nREADME.md\nexamples/bbox_detection/.readme/annotation.jpg\nexamples/bbox_detection/README.md\nexamples/bbox_detection/data_annotated/2011_000003.jpg\nexamples/bbox_detection/data_annotated/2011_000003.json\nexamples/bbox_detection/data_annotated/2011_000006.jpg\nexamples/bbox_detection/data_annotated/2011_000006.json\nexamples/bbox_detection/data_annotated/2011_000025.jpg\nexamples/bbox_detection/data_annotated/2011_000025.json\nexamples/bbox_detection/data_dataset_voc/class_names.txt\nexamples/bbox_detection/labelme2voc.py\nexamples/bbox_detection/labels.txt\nexamples/classification/.readme/annotation_cat.jpg\nexamples/classification/.readme/annotation_dog.jpg\nexamples/classification/README.md\nexamples/classification/data_annotated/0001.jpg\nexamples/classification/data_annotated/0001.json\nexamples/classification/data_annotated/0002.jpg\nexamples/classification/data_annotated/0002.json\nexamples/classification/flags.txt\nexamples/instance_segmentation/.readme/annotation.jpg\nexamples/instance_segmentation/.readme/draw_label_png_class.jpg\nexamples/instance_segmentation/.readme/draw_label_png_object.jpg\nexamples/instance_segmentation/README.md\nexamples/instance_segmentation/data_annotated/2011_000003.jpg\nexamples/instance_segmentation/data_annotated/2011_000003.json\nexamples/instance_segmentation/data_annotated/2011_000006.jpg\nexamples/instance_segmentation/data_annotated/2011_000006.json\nexamples/instance_segmentation/data_annotated/2011_000025.jpg\nexamples/instance_segmentation/data_annotated/2011_000025.json\nexamples/instance_segmentation/data_dataset_coco/annotations.json\nexamples/instance_segmentation/data_dataset_voc/class_names.txt\nexamples/instance_segmentation/labelme2coco.py\nexamples/instance_segmentation/labelme2voc.py\nexamples/instance_segmentation/labels.txt\nexamples/primitives/primitives.jpg\nexamples/primitives/primitives.json\nexamples/semantic_segmentation/.readme/annotation.jpg\nexamples/semantic_segmentation/.readme/draw_label_png.jpg\nexamples/semantic_segmentation/README.md\nexamples/semantic_segmentation/data_annotated/2011_000003.jpg\nexamples/semantic_segmentation/data_annotated/2011_000003.json\nexamples/semantic_segmentation/data_annotated/2011_000006.jpg\nexamples/semantic_segmentation/data_annotated/2011_000006.json\nexamples/semantic_segmentation/data_annotated/2011_000025.jpg\nexamples/semantic_segmentation/data_annotated/2011_000025.json\nexamples/semantic_segmentation/data_dataset_voc/class_names.txt\nexamples/semantic_segmentation/labelme2voc.py\nexamples/semantic_segmentation/labels.txt\nexamples/tutorial/.readme/annotation.jpg\nexamples/tutorial/.readme/draw_json.jpg\nexamples/tutorial/.readme/draw_label_png.jpg\nexamples/tutorial/README.md\nexamples/tutorial/apc2016_obj3.jpg\nexamples/tutorial/apc2016_obj3.json\nexamples/tutorial/apc2016_obj3/img.png\nexamples/tutorial/apc2016_obj3/label.png\nexamples/tutorial/apc2016_obj3/label_names.txt\nexamples/tutorial/apc2016_obj3/label_viz.png\nexamples/tutorial/load_label_png.py\nexamples/video_annotation/.readme/00000100.jpg\nexamples/video_annotation/.readme/00000101.jpg\nexamples/video_annotation/.readme/data_annotated.gif\nexamples/video_annotation/README.md\nexamples/video_annotation/data_annotated/00000100.jpg\nexamples/video_annotation/data_annotated/00000100.json\nexamples/video_annotation/data_annotated/00000101.jpg\nexamples/video_annotation/data_annotated/00000101.json\nexamples/video_annotation/data_annotated/00000102.jpg\nexamples/video_annotation/data_annotated/00000102.json\nexamples/video_annotation/data_annotated/00000103.jpg\nexamples/video_annotation/data_annotated/00000103.json\nexamples/video_annotation/data_annotated/00000104.jpg\nexamples/video_annotation/data_annotated/00000104.json\nexamples/video_annotation/data_dataset_voc/class_names.txt\nexamples/video_annotation/labelme2voc.py\nexamples/video_annotation/labels.txt\nlabelme/__init__.py\nlabelme/__main__.py\nlabelme/_automation/__init__.py\nlabelme/_automation/bbox_from_text.py\nlabelme/_automation/polygon_from_mask.py\nlabelme/_label_file.py\nlabelme/app.py\nlabelme/cli/__init__.py\nlabelme/cli/draw_json.py\nlabelme/cli/draw_label_png.py\nlabelme/cli/export_json.py\nlabelme/cli/on_docker.py\nlabelme/config/__init__.py\nlabelme/config/default_config.yaml\nlabelme/icons/ai-mask.svg\nlabelme/icons/ai-polygon.svg\nlabelme/icons/arrow-fat-left.svg\nlabelme/icons/arrow-fat-right.svg\nlabelme/icons/arrow-u-up-left.svg\nlabelme/icons/brightness-contrast.svg\nlabelme/icons/circle.svg\nlabelme/icons/circles-four.svg\nlabelme/icons/copy.svg\nlabelme/icons/eye.svg\nlabelme/icons/file-x.svg\nlabelme/icons/floppy-disk.svg\nlabelme/icons/folder-open.svg\nlabelme/icons/folders.svg\nlabelme/icons/frame-arrows-horizontal.svg\nlabelme/icons/frame-corners.svg\nlabelme/icons/icon-128.png\nlabelme/icons/icon-16.png\nlabelme/icons/icon-256.png\nlabelme/icons/icon-32.png\nlabelme/icons/icon-48.png\nlabelme/icons/icon-64.png\nlabelme/icons/icon.ico\nlabelme/icons/image-square.svg\nlabelme/icons/line-segment.svg\nlabelme/icons/line-segments.svg\nlabelme/icons/magnifying-glass-minus.svg\nlabelme/icons/magnifying-glass-plus.svg\nlabelme/icons/note-pencil.svg\nlabelme/icons/paint-bucket.svg\nlabelme/icons/polygon.svg\nlabelme/icons/question.svg\nlabelme/icons/rectangle.svg\nlabelme/icons/trash.svg\nlabelme/icons/x-circle.svg\nlabelme/shape.py\nlabelme/testing.py\nlabelme/translate/zh_CN.qm\nlabelme/translate/zh_CN.ts\nlabelme/utils/__init__.py\nlabelme/utils/_io.py\nlabelme/utils/image.py\nlabelme/utils/qt.py\nlabelme/utils/shape.py\nlabelme/widgets/__init__.py\nlabelme/widgets/_status.py\nlabelme/widgets/ai_prompt_widget.py\nlabelme/widgets/brightness_contrast_dialog.py\nlabelme/widgets/canvas.py\nlabelme/widgets/download.py\nlabelme/widgets/file_dialog_preview.py\nlabelme/widgets/label_dialog.py\nlabelme/widgets/label_list_widget.py\nlabelme/widgets/tool_bar.py\nlabelme/widgets/unique_label_qlist_widget.py\nlabelme/widgets/zoom_widget.py\npyproject.toml\ntests/labelme_tests/__init__.py\ntests/labelme_tests/conftest.py\ntests/labelme_tests/test_app.py\ntests/labelme_tests/utils_tests/__init__.py\ntests/labelme_tests/utils_tests/test_image.py\ntests/labelme_tests/utils_tests/test_shape.py\ntests/labelme_tests/utils_tests/util.py\ntests/labelme_tests/widgets_tests/__init__.py\ntests/labelme_tests/widgets_tests/test_label_dialog.py\ntests/labelme_tests/widgets_tests/test_label_list_widget.py\ntools/update_translate.py\nuv.lock",
+  "file_summaries": [
+    {
+      "file": "labelme/labelme/widgets/download.py",
+      "technical_summary": "This file contains classes for downloading AI models using PyQt5 and QRunnable. It provides signals for finished and error events. The download process is performed in a separate thread to avoid blocking the main thread.",
+      "file_role": "component"
+    },
+    {
+      "file": "labelme/labelme/widgets/file_dialog_preview.py",
+      "technical_summary": "This file contains classes for previewing files in a PyQt5 file dialog. It provides a scroll area preview and a file dialog preview. The scroll area preview can display text or pixmaps.",
+      "file_role": "component"
+    },
+    {
+      "file": "labelme/labelme/widgets/label_dialog.py",
+      "technical_summary": "This file contains classes for creating label dialogs using PyQt5. It provides a label Q line edit and a label dialog. The label dialog allows users to enter object labels and provides completion suggestions.",
+      "file_role": "component"
+    },
+    {
+      "file": "labelme/labelme/widgets/label_list_widget.py",
+      "technical_summary": "This file contains classes for creating label list widgets using PyQt5. It provides an HTML delegate for displaying HTML text in the list widget.",
+      "file_role": "component"
+    },
+    {
+      "file": "labelme/labelme/widgets/tool_bar.py",
+      "technical_summary": "This file contains a class for creating tool bars using PyQt5. It provides a tool bar with customizable actions, orientation, and font.",
+      "file_role": "component"
+    },
+    {
+      "file": "labelme/labelme/widgets/unique_label_qlist_widget.py",
+      "technical_summary": "This file contains classes for creating unique label list widgets using PyQt5. It provides an escapable Q list widget and a unique label Q list widget.",
+      "file_role": "component"
+    },
+    {
+      "file": "labelme/labelme/widgets/zoom_widget.py",
+      "technical_summary": "This file contains a class for creating a zoom widget using PyQt5. It provides a zoom widget with a range of 1 to 1000 and a suffix of percentage.",
+      "file_role": "component"
+    },
+    {
+      "file": "labelme/tests/labelme_tests/__init__.py",
+      "technical_summary": "This file is an empty init file for the labelme tests package.",
+      "file_role": "test"
+    },
+    {
+      "file": "labelme/tests/labelme_tests/conftest.py",
+      "technical_summary": "This file contains fixtures for labelme tests using pytest. It provides a function for creating annotated nested data.",
+      "file_role": "test"
+    },
+    {
+      "file": "labelme/tests/labelme_tests/test_app.py",
+      "technical_summary": "This file contains tests for the labelme application using pytest and pytest-qt. It provides fixtures for isolated Qt settings and a function for showing a window and waiting for image data.",
+      "file_role": "test"
+    },
+    {
+      "file": "labelme/examples/tutorial/README.md",
+      "technical_summary": "This is a tutorial on using Labelme for image annotation. It covers annotation, visualization, and conversion to a dataset. The tutorial uses a single image example to demonstrate these features.",
+      "file_role": "doc"
+    },
+    {
+      "file": "labelme/examples/tutorial/load_label_png.py",
+      "technical_summary": "This script loads a label PNG file and prints information about the labels. It uses the PIL library to open the image and numpy to parse the label data. The script also checks if the number of unique labels matches the number of label names.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/examples/video_annotation/README.md",
+      "technical_summary": "This is a tutorial on using Labelme for video annotation. It covers annotation, visualization, and conversion of a video file to images for annotation. The tutorial uses a video example to demonstrate these features.",
+      "file_role": "doc"
+    },
+    {
+      "file": "labelme/examples/video_annotation/labelme2voc.py",
+      "technical_summary": "This script converts Labelme annotations to VOC format. It takes an input directory, output directory, and labels file as arguments. The script uses the imgviz and numpy libraries to process the annotations.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/labelme/__init__.py",
+      "technical_summary": "This is the main initialization file for the Labelme package. It sets the app name and version, and imports other modules. The file is used to define the overall structure of the package.",
+      "file_role": "config"
+    },
+    {
+      "file": "labelme/labelme/__main__.py",
+      "technical_summary": "This is the main entry point for the Labelme application. It imports the necessary modules, sets up the logger, and defines the main function. The file is used to start the application.",
+      "file_role": "controller"
+    },
+    {
+      "file": "labelme/labelme/_automation/__init__.py",
+      "technical_summary": "This is an empty initialization file for the Labelme automation module. It is used to define the structure of the module.",
+      "file_role": "config"
+    },
+    {
+      "file": "labelme/labelme/_automation/bbox_from_text.py",
+      "technical_summary": "This script uses the OSAM model to generate bounding boxes from text prompts. It takes a model, image, and texts as input, and returns the generated bounding boxes. The script uses the osam and numpy libraries to process the data.",
+      "file_role": "service"
+    },
+    {
+      "file": "labelme/labelme/_automation/polygon_from_mask.py",
+      "technical_summary": "This script computes a polygon from a mask image. It uses the imgviz and numpy libraries to process the image data. The script returns the computed polygon.",
+      "file_role": "service"
+    },
+    {
+      "file": "labelme/labelme/_label_file.py",
+      "technical_summary": "This module defines functions for working with label files. It includes functions for loading and saving shape JSON objects, and for opening files. The module uses the json and numpy libraries to process the data.",
+      "file_role": "model"
+    },
+    {
+      "file": "labelme/LICENSE",
+      "technical_summary": "GNU General Public License, a free and copyleft license for software and other works, guarantees user freedom to share and change the program, ensuring it remains free for all users. The license is designed to take away restrictions on sharing and changing works. It is intended for use with labelme project.",
+      "file_role": "doc"
+    },
+    {
+      "file": "labelme/README.md",
+      "technical_summary": "Labelme is an image polygonal annotation tool with Python, providing an efficient way to annotate images. It supports various annotation tasks and has a simple, user-friendly interface. The tool is widely used in the field of computer vision.",
+      "file_role": "doc"
+    },
+    {
+      "file": "labelme/examples/bbox_detection/README.md",
+      "technical_summary": "This example demonstrates how to use labelme for bounding box detection, a fundamental task in computer vision. The example showcases the usage of the labelme tool and provides a step-by-step guide on annotating images. It also covers converting the annotated data to VOC-format.",
+      "file_role": "doc"
+    },
+    {
+      "file": "labelme/examples/bbox_detection/labelme2voc.py",
+      "technical_summary": "This script converts annotated data from labelme to VOC-format, used for object detection tasks. It generates the necessary files for the VOC dataset, including JPEGImages and Annotations. The script is a crucial tool for preparing data for object detection models.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/examples/classification/README.md",
+      "technical_summary": "This example demonstrates the usage of labelme for image classification tasks, focusing on annotating images for classification models. The example provides a simple guide on how to annotate images using labelme, making it easier to prepare data for classification tasks.",
+      "file_role": "doc"
+    },
+    {
+      "file": "labelme/examples/instance_segmentation/README.md",
+      "technical_summary": "This example showcases the usage of labelme for instance segmentation, a task that involves identifying and segmenting individual objects within an image. The example provides a step-by-step guide on annotating images for instance segmentation and converting the data to VOC-format.",
+      "file_role": "doc"
+    },
+    {
+      "file": "labelme/examples/instance_segmentation/labelme2coco.py",
+      "technical_summary": "This script converts annotated data from labelme to COCO-format, used for instance segmentation tasks. It generates the necessary files for the COCO dataset, including JSON files containing the annotation data. The script is essential for preparing data for instance segmentation models.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/examples/instance_segmentation/labelme2voc.py",
+      "technical_summary": "This script converts annotated data from labelme to VOC-format, used for instance segmentation tasks. It generates the necessary files for the VOC dataset, including JPEGImages and SegmentationClass files. The script is a crucial tool for preparing data for instance segmentation models.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/examples/semantic_segmentation/README.md",
+      "technical_summary": "This example demonstrates the usage of labelme for semantic segmentation, a task that involves identifying the class of each pixel in an image. The example provides a step-by-step guide on annotating images for semantic segmentation and converting the data to VOC-format.",
+      "file_role": "doc"
+    },
+    {
+      "file": "labelme/examples/semantic_segmentation/labelme2voc.py",
+      "technical_summary": "This script converts annotated data from labelme to VOC-format, used for semantic segmentation tasks. It generates the necessary files for the VOC dataset, including JPEGImages and SegmentationClass files. The script is essential for preparing data for semantic segmentation models.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/labelme/app.py",
+      "technical_summary": "Labelme is a graphical image annotation tool with a graphical user interface. It uses PyQt5 for the GUI and supports various image and annotation formats. The tool is designed to be highly customizable and extensible.",
+      "file_role": "app"
+    },
+    {
+      "file": "labelme/labelme/cli/__init__.py",
+      "technical_summary": "This module provides a command-line interface for Labelme. It imports various command-line tools, including draw_json, draw_label_png, export_json, and on_docker. These tools enable users to interact with Labelme from the command line.",
+      "file_role": "config"
+    },
+    {
+      "file": "labelme/labelme/cli/draw_json.py",
+      "technical_summary": "This script draws a JSON file using Labelme. It takes a JSON file as input, parses it, and generates an image with the corresponding annotations. The script uses imgviz and matplotlib for image processing and visualization.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/labelme/cli/draw_label_png.py",
+      "technical_summary": "This script draws a label PNG file using Labelme. It takes a label PNG file and an optional image file as input, and generates an image with the corresponding annotations. The script uses imgviz and matplotlib for image processing and visualization.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/labelme/cli/export_json.py",
+      "technical_summary": "This script exports a JSON file from Labelme. It takes a JSON file as input, parses it, and exports the annotations to a new directory. The script uses imgviz and numpy for image processing and data manipulation.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/labelme/cli/on_docker.py",
+      "technical_summary": "This script provides a Docker-specific implementation for Labelme. It includes functions for getting the IP address of the Docker container and running Labelme on Docker. The script uses subprocess and shlex for executing system commands.",
+      "file_role": "config"
+    },
+    {
+      "file": "labelme/labelme/config/__init__.py",
+      "technical_summary": "This module provides configuration management for Labelme. It includes functions for updating and validating configuration dictionaries, as well as creating default configurations. The module uses yaml and loguru for configuration parsing and logging.",
+      "file_role": "config"
+    },
+    {
+      "file": "labelme/labelme/shape.py",
+      "technical_summary": "This module defines the Shape class, which represents a graphical shape in Labelme. The class includes attributes and methods for drawing, manipulating, and interacting with shapes. It uses PyQt5 and numpy for GUI and numerical computations.",
+      "file_role": "model"
+    },
+    {
+      "file": "labelme/labelme/testing.py",
+      "technical_summary": "This module provides testing utilities for Labelme. It includes functions for asserting the sanity of label files and testing the correctness of image and annotation data. The module uses json and imgviz for data parsing and visualization.",
+      "file_role": "test"
+    },
+    {
+      "file": "labelme/labelme/translate/zh_CN.ts",
+      "technical_summary": "This file provides translations for the Chinese language in Labelme. It includes translations for various GUI elements, such as menu items and buttons. The file uses the TS format for translation data.",
+      "file_role": "asset"
+    },
+    {
+      "file": "labelme/labelme/utils/__init__.py",
+      "technical_summary": "This is the main initialization file for the utils module. It imports various utility functions from other modules. The functions include image processing, shape manipulation, and Qt-related utilities. These utilities are used throughout the labelme application.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/labelme/utils/_io.py",
+      "technical_summary": "This module handles input/output operations for the labelme application. It includes a function to save a label as a PNG image. The function assumes the label ranges are [-1, 254] for int32 and [0, 255] for uint8. The module also includes error handling for invalid label ranges.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/labelme/utils/image.py",
+      "technical_summary": "This module provides functions for image processing and conversion. It includes functions to convert between PIL images, numpy arrays, and base64-encoded strings. The functions are used to manipulate and store images in the labelme application. They handle various image formats and types.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/labelme/utils/qt.py",
+      "technical_summary": "This module provides functions for creating Qt icons, buttons, and actions. It includes functions to create new icons, buttons, and actions with optional shortcuts and tooltips. The module is used to create the graphical user interface elements for the labelme application.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/labelme/utils/shape.py",
+      "technical_summary": "This module provides functions for shape manipulation and conversion. It includes functions to convert between polygons, masks, and other shape representations. The functions are used to manipulate and store shapes in the labelme application. They handle various shape types and formats.",
+      "file_role": "util"
+    },
+    {
+      "file": "labelme/labelme/widgets/__init__.py",
+      "technical_summary": "This is the main initialization file for the widgets module. It imports various widget classes from other modules. The widgets include status bars, label dialogs, toolbars, and other graphical user interface elements. These widgets are used to create the user interface for the labelme application.",
+      "file_role": "component"
+    },
+    {
+      "file": "labelme/labelme/widgets/_status.py",
+      "technical_summary": "This module defines a status bar widget for the labelme application. The status bar displays information about the current state of the application. It is a simple widget that inherits from QLabel and sets a monospace font.",
+      "file_role": "component"
+    },
+    {
+      "file": "labelme/labelme/widgets/ai_prompt_widget.py",
+      "technical_summary": "This module defines a widget for prompting the user to input AI-related parameters. The widget includes text input fields and other controls to configure AI settings. It is used to interact with the user and collect input for AI tasks in the labelme application.",
+      "file_role": "component"
+    },
+    {
+      "file": "labelme/labelme/widgets/brightness_contrast_dialog.py",
+      "technical_summary": "This module defines a dialog widget for adjusting brightness and contrast in the labelme application. The dialog includes sliders to adjust the brightness and contrast of an image. It is used to provide a graphical user interface for image enhancement tasks.",
+      "file_role": "component"
+    },
+    {
+      "file": "labelme/labelme/widgets/canvas.py",
+      "technical_summary": "This module defines a canvas widget for the labelme application. The canvas is used to display and edit images, including drawing shapes and annotations. It provides a graphical user interface for image editing and annotation tasks.",
+      "file_role": "component"
+    }
+  ],
+  "project_observations": {
+    "total_files": 249,
+    "file_types": {
+      "": 6,
+      ".lock": 1,
+      ".cff": 1,
+      ".toml": 1,
+      ".md": 7,
+      ".py": 49,
+      ".json": 23,
+      ".jpg": 75,
+      ".yaml": 1,
+      ".ts": 1,
+      ".qm": 1,
+      ".svg": 28,
+      ".png": 23,
+      ".ico": 1,
+      ".txt": 10,
+      ".npy": 14,
+      ".gif": 1,
+      ".xml": 3,
+      ".yml": 3
+    },
+    "main_language": "Python",
+    "has_readme": true,
+    "has_package_json": false
+  },
+  "tech_stack": [
+    "Python"
+  ],
+  "usage_examples": [
+    "Annotate an image by running the application, opening an image file, and using the label dialog to add labels",
+    "Visualize annotations by running the application, opening an annotated image file, and using the zoom widget to zoom in and out",
+    "Convert Labelme annotations to VOC format by running the labelme2voc.py script with the input directory, output directory, and labels file as arguments"
+  ],
+  "installation_steps": [
+    "1. Clone the Labelme repository using git clone https://github.com/oxwtpk/labelme.git",
+    "2. Install the required dependencies by running pip install -r requirements.txt",
+    "3. Install PyQt5 and numpy by running pip install pyqt5 numpy",
+    "4. Install the imgviz library by running pip install imgviz",
+    "5. Run the application by executing python labelme/labelme/app.py"
+  ],
+  "api_endpoints": [],
+  "screenshots": [],
+  "contributors": [
+    "Kentaro Wada"
+  ],
+  "demo_url": "https://pypi.python.org/pypi/labelme\"><img",
+  "test_info": {
+    "frameworks": [],
+    "has_tests": false,
+    "test_scripts": []
+  }
+}
