@@ -565,7 +565,8 @@ def a2a_revise():
             features=data['features'],
             old_readme=data['readme'],
             issues=data['issues'],
-            suggestions=data['suggestions']
+            suggestions=data['suggestions'],
+            smart_cuts=data.get('smart_cuts', [])
         )
 
         return jsonify({
@@ -580,16 +581,61 @@ def a2a_revise():
         return jsonify({'error': f'Agent 1 revision failed: {str(e)}'}), 500
 
 
+@app.route('/api/a2a/validate-repo', methods=['POST'])
+def a2a_validate_repo():
+    """
+    A2A Agent 3 (Forge) — Validate a GitHub repository is accessible.
+    
+    Forge checks if the repo exists, confirms permissions, and reports
+    back to the team with a conversational message.
+    
+    Expects JSON: {"owner": "...", "repo": "..."}
+    Returns: {valid, chat_message, ...repo details}
+    """
+    try:
+        data = request.get_json()
+        if not data or 'owner' not in data or 'repo' not in data:
+            return jsonify({'error': 'Missing owner and/or repo'}), 400
+
+        owner = data['owner'].strip()
+        repo = data['repo'].strip()
+
+        print(f"\n{'='*60}")
+        print(f"[A2A] VALIDATE - Agent 3 (Forge) checking {owner}/{repo}")
+        print(f"{'='*60}\n")
+
+        from github_agent import validate_repo, generate_chat_message
+
+        # Forge validates the repo
+        validation = validate_repo(owner, repo)
+        
+        # Forge generates a conversational message about what he found
+        chat_msg = generate_chat_message(groq_client, "validate", {
+            "repo": f"{owner}/{repo}"
+        })
+
+        return jsonify({
+            'success': True,
+            'chat_message': chat_msg,
+            **validation
+        }), 200
+
+    except Exception as e:
+        print(f"[ERROR] A2A validate error: {e}")
+        return jsonify({'error': f'Agent 3 validation failed: {str(e)}'}), 500
+
+
 @app.route('/api/a2a/push', methods=['POST'])
 def a2a_push():
     """
-    A2A Step 4 (Optional): Push README to a GitHub repository.
+    A2A Agent 3 (Forge) — Full push pipeline.
     
-    This endpoint calls the MCP server's push-readme tool to commit
-    the final approved README to a specified GitHub repository.
+    Forge orchestrates: validate → prepare commit → push to GitHub → report.
+    Each step produces a conversational chat message so the frontend can
+    show Forge "working" in real-time.
     
-    Expects JSON: {"owner": "...", "repo": "...", "readme": "...", "message": "..."}
-    Returns: {success, commit_url}
+    Expects JSON: {"owner": "...", "repo": "...", "readme": "...", "rounds": 1, "score": 8}
+    Returns: {success, steps[], commit_message, html_url}
     """
     try:
         data = request.get_json()
@@ -598,33 +644,41 @@ def a2a_push():
             if field not in data:
                 return jsonify({'error': f'Missing field: {field}'}), 400
 
-        import requests as http_requests
+        owner = data['owner'].strip()
+        repo = data['repo'].strip()
+        readme = data['readme']
+        rounds = data.get('rounds', 1)
+        score = data.get('score', 8)
 
-        # Call the MCP server's push endpoint
-        mcp_url = os.getenv("MCP_SERVER_URL", "http://localhost:3001")
-        commit_message = data.get('message', 'docs: update README.md via AutoDoc A2A pipeline')
+        print(f"\n{'='*60}")
+        print(f"[A2A] PUSH - Agent 3 (Forge) deploying to {owner}/{repo}")
+        print(f"{'='*60}\n")
 
-        response = http_requests.post(f"{mcp_url}/api/push-readme", json={
-            "owner": data['owner'],
-            "repo": data['repo'],
-            "content": data['readme'],
-            "message": commit_message
-        }, timeout=30)
+        from github_agent import full_push_flow
 
-        if response.ok:
-            return jsonify({
-                'success': True,
-                'message': 'README pushed to repository successfully'
-            }), 200
+        result = full_push_flow(
+            groq_client=groq_client,
+            owner=owner,
+            repo=repo,
+            readme_content=readme,
+            round_count=rounds,
+            score=score
+        )
+
+        if result['success']:
+            print(f"[A2A] Push successful: {result.get('html_url', 'unknown')}")
         else:
-            return jsonify({
-                'error': f'MCP server returned: {response.text}'
-            }), response.status_code
+            print(f"[A2A] Push failed: {result.get('error', 'unknown')}")
+
+        return jsonify(result), 200 if result['success'] else 500
 
     except Exception as e:
         print(f"[ERROR] A2A push error: {e}")
-        return jsonify({'error': f'Push failed: {str(e)}'}), 500
+        import traceback
+        traceback.print_exc()
+        return jsonify({'error': f'Agent 3 push failed: {str(e)}'}), 500
 
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080, debug=True)
+
